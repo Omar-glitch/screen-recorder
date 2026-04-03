@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen Recorder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape--a" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape--b" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="app__header">
+        <p class="eyebrow">Screen Capture API</p>
+        <h1>Grabador de pantalla</h1>
+        <p class="subtitle">
+          Graba tu pantalla desde el navegador, revisa el resultado y descarga
+          el video.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="controls">
+          <button id="startBtn" class="btn btn--primary">
+            Iniciar grabacion
+          </button>
+          <button id="pauseBtn" class="btn btn--ghost" disabled>Pausar</button>
+          <button id="stopBtn" class="btn btn--danger" disabled>Detener</button>
+        </div>
+
+        <div class="options">
+          <label class="check">
+            <input id="audioToggle" type="checkbox" checked />
+            <span>Intentar capturar audio del sistema</span>
+          </label>
+          <p
+            id="formatNotice"
+            class="format-notice"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+
+        <div class="status-row">
+          <span id="statusPill" class="pill">Listo</span>
+          <span id="timer" class="timer">00:00</span>
+        </div>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="preview-card">
+        <div class="preview-card__header">
+          <h2>Vista previa</h2>
+          <a
+            id="downloadLink"
+            class="download-link"
+            download="grabacion.webm"
+            hidden
+          >
+            Descargar video
+          </a>
+        </div>
+
+        <video id="preview" controls playsinline></video>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
